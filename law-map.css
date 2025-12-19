@@ -1,0 +1,364 @@
+/**
+ * أنماط CSS لخارطة القوانين التفاعلية
+ */
+
+.law-map-container {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    margin: 2rem 0;
+}
+
+.law-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.law-map-header h2 {
+    font-size: 1.8rem;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.law-map-header h2 i {
+    color: #d4af37;
+}
+
+.map-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-control {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-control:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+}
+
+.btn-control i {
+    font-size: 1rem;
+}
+
+/* شجرة القوانين */
+.law-map-tree {
+    overflow-x: auto;
+    padding: 1rem 0;
+}
+
+.tree-root,
+.branch-children {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tree-root {
+    padding-right: 1rem;
+}
+
+.branch-children {
+    padding-right: 2rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.tree-branch.expanded > .branch-children {
+    max-height: 5000px;
+}
+
+.tree-leaf .leaf-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.tree-leaf.expanded .leaf-details {
+    max-height: 500px;
+}
+
+/* رؤوس الفروع */
+.branch-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 0.5rem 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.branch-header:hover {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    transform: translateX(-5px);
+    box-shadow: 5px 5px 15px rgba(30, 58, 138, 0.15);
+}
+
+.branch-icon,
+.branch-icon-open {
+    font-size: 1.5rem;
+    color: #2563eb;
+    transition: all 0.3s ease;
+}
+
+.branch-icon-open {
+    display: none;
+}
+
+.tree-branch.expanded .branch-icon {
+    display: none;
+}
+
+.tree-branch.expanded .branch-icon-open {
+    display: inline;
+    color: #d4af37;
+}
+
+.branch-title {
+    flex: 1;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.branch-count {
+    background: #2563eb;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* أوراق القوانين */
+.tree-leaf {
+    margin: 0.8rem 0;
+}
+
+.leaf-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.3rem;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-right: 4px solid #d4af37;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.leaf-header:hover {
+    background: #f9fafb;
+    border-color: #d4af37;
+    transform: translateX(-3px);
+    box-shadow: 3px 3px 10px rgba(212, 175, 55, 0.2);
+}
+
+.leaf-icon,
+.leaf-icon-open {
+    font-size: 1.2rem;
+    color: #6b7280;
+    transition: all 0.3s ease;
+}
+
+.leaf-icon-open {
+    display: none;
+}
+
+.tree-leaf.expanded .leaf-icon {
+    display: none;
+}
+
+.tree-leaf.expanded .leaf-icon-open {
+    display: inline;
+    color: #d4af37;
+}
+
+.leaf-title {
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+    line-height: 1.5;
+}
+
+.leaf-count {
+    background: #f3f4f6;
+    color: #6b7280;
+    padding: 0.25rem 0.7rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* تفاصيل الأوراق */
+.leaf-details {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 0;
+    margin-top: -5px;
+}
+
+.tree-leaf.expanded .leaf-details {
+    padding: 1.5rem;
+}
+
+.leaf-info {
+    margin-bottom: 1rem;
+}
+
+.leaf-info p {
+    margin: 0.5rem 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.leaf-info strong {
+    color: #374151;
+    margin-left: 0.5rem;
+}
+
+.btn-view {
+    background: linear-gradient(135deg, #d4af37 0%, #fbbf24 100%);
+    color: #1e3a8a;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-view:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-view i {
+    font-size: 1rem;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .law-map-container {
+        padding: 1.5rem;
+    }
+
+    .law-map-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .map-controls {
+        flex-direction: column;
+    }
+
+    .btn-control {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .branch-header,
+    .leaf-header {
+        flex-wrap: wrap;
+    }
+
+    .branch-title,
+    .leaf-title {
+        flex-basis: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .branch-children,
+    .tree-root {
+        padding-right: 1rem;
+    }
+}
+
+/* رسوم متحركة */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.tree-branch,
+.tree-leaf {
+    animation: slideIn 0.3s ease;
+}
+
+/* تأثيرات التمرير */
+.branch-header::before,
+.leaf-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1));
+    transition: width 0.3s ease;
+    border-radius: 12px;
+}
+
+.branch-header:hover::before,
+.leaf-header:hover::before {
+    width: 100%;
+}
+
+/* أيقونات تفاعلية */
+.branch-icon,
+.branch-icon-open,
+.leaf-icon,
+.leaf-icon-open {
+    transition: transform 0.3s ease;
+}
+
+.branch-header:hover .branch-icon,
+.branch-header:hover .branch-icon-open,
+.leaf-header:hover .leaf-icon,
+.leaf-header:hover .leaf-icon-open {
+    transform: scale(1.2) rotate(10deg);
+}
